@@ -66,7 +66,7 @@ export async function serveSite(directory, version) {
     let path = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
     if (version && path === '/versions.json') {
       response.writeHead(200, { 'Content-Type': TYPES['.json'] });
-      response.end(JSON.stringify([{ version, title: `${version} (0.0.0)`, aliases: ['latest'] }]));
+      response.end(JSON.stringify([{ version, title: `${version} (0.0.0)`, aliases: ['latest'] }, { version: '0.x', title: '0.x (0.0.0, no longer supported)', aliases: [] }]));
       return;
     }
     if (version) path = path.replace(`/${version}/`, '/');
