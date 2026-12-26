@@ -60,6 +60,10 @@ immutable tag, deploys with Mike to `gh-pages` and verifies the published pages.
 Report vulnerabilities as described in [SECURITY.md](SECURITY.md). Contributing:
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Support
+
+If this project is useful to you, you can support its maintenance on [Ko-fi](https://ko-fi.com/hectorae21).
+
 ## License
 
 [MIT](LICENSE) for the documentation sources and tooling. rup-flow Pro, which
