@@ -10,6 +10,7 @@
 !$accent = "#C9DDF2"
 !$note = "#17304F"
 !$noteBorder = "#C9DDF2"
+!$canvas = "#101E33"
 !else
 !$text = "#122740"
 !$muted = "#3D5F8C"
@@ -22,8 +23,9 @@
 !$accent = "#1E3A5F"
 !$note = "#FFF6DB"
 !$noteBorder = "#C9A646"
+!$canvas = "transparent"
 !endif
-skinparam backgroundColor transparent
+skinparam backgroundColor $canvas
 skinparam shadowing false
 skinparam roundCorner 12
 skinparam defaultFontName Arial

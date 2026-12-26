@@ -21,8 +21,8 @@ theme:
     - content.code.annotate
     - content.code.copy
     - content.tabs.link
+    - navigation.footer
     - navigation.indexes
-    - navigation.instant
     - navigation.sections
     - navigation.tabs
     - navigation.tabs.sticky
@@ -50,9 +50,85 @@ theme:
 
 plugins:
   - privacy
-  - search:
-      lang: en
+  - search
   - tags
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: es
+          name: Español
+          build: true
+          site_description: Convierte requisitos en documentación RUP y código con cualquier agente de IA para programar
+          nav_translations:
+            "Home": "Inicio"
+            "Get started": "Primeros pasos"
+            "Get started overview": "Introducción"
+            "Install rup-flow": "Instalar rup-flow"
+            "Compatible agents": "Agentes compatibles"
+            "Document your first system": "Documenta tu primer sistema"
+            "How it works": "Cómo funciona"
+            "Guides": "Guías"
+            "Guides overview": "Introducción a las guías"
+            "Document a system": "Documentar un sistema"
+            "Add and change use cases": "Añadir y cambiar casos de uso"
+            "Render and check diagrams": "Dibujar y revisar diagramas"
+            "Troubleshooting": "Resolución de problemas"
+            "Reference": "Referencia"
+            "Reference overview": "Introducción a la referencia"
+            "Command line": "Línea de comandos"
+            "Configuration": "Configuración"
+            "Folder structure": "Estructura de carpetas"
+            "Front matter and identifiers": "Front matter e identificadores"
+            "Provenance marks": "Marcas de procedencia"
+            "Diagrams": "Diagramas"
+            "Diagram catalogue": "Catálogo de diagramas"
+            "Simplified domain model": "Modelo de dominio simplificado"
+            "Use-case specification": "Especificación de caso de uso"
+            "Analysis classes": "Clases de análisis"
+            "Conventions": "Convenciones"
+            "Architecture": "Arquitectura"
+            "Architecture overview": "Introducción a la arquitectura"
+            "Structure": "Estructura"
+            "Runtime behaviour": "Comportamiento en ejecución"
+            "Editions and the extension point": "Ediciones y punto de extensión"
+            "Trust and data flow": "Confianza y flujo de datos"
+            "Quality and decisions": "Calidad y decisiones"
+            "Delivery and branches": "Entrega y ramas"
+            "rup-flow Pro": "rup-flow Pro"
+            "Pro overview": "Qué es Pro"
+            "Free and Pro compared": "Comparativa de Free y Pro"
+            "Documentation": "Documentación"
+            "The complete documentation set": "El conjunto de documentación completo"
+            "Use-case cards": "Fichas de casos de uso"
+            "Domain model diagrams": "Diagramas del modelo de dominio"
+            "Requirements diagrams": "Diagramas de requisitos"
+            "Analysis and design diagrams": "Diagramas de análisis y diseño"
+            "Code": "Código"
+            "Code to RUP": "De código a RUP"
+            "RUP to code": "De RUP a código"
+            "Sync and audit": "Sincronización y auditoría"
+            "Look and navigation": "Aspecto y navegación"
+            "Themes": "Temas"
+            "Mermaid and PNG previews": "Mermaid y vistas PNG"
+            "The interactive explorer": "El explorador interactivo"
+            "Extras": "Extras"
+            "Stack packs and ORM guides": "Paquetes de framework y guías de ORM"
+            "Modular design and secure coding": "Diseño modular y código seguro"
+            "Domain libraries": "Bibliotecas de dominio"
+            "Subagents": "Subagentes"
+            "Get Pro": "Consigue Pro"
+            "Pro versions and compatibility": "Versiones de Pro y compatibilidad"
+            "License and support": "Licencia y soporte"
+            "Releases": "Versiones"
+            "Release overview": "Introducción a las versiones"
+            "Changelog": "Registro de cambios"
+            "Versioning and URLs": "Versionado y URL"
+            "Update rup-flow": "Actualizar rup-flow"
+            "Contributing": "Contribuir"
 
 markdown_extensions:
   - abbr
@@ -81,7 +157,11 @@ markdown_extensions:
       custom_checkbox: true
 
 extra_css:
-  - assets/stylesheets/extra.css
+  - assets/stylesheets/tokens.css
+  - assets/stylesheets/layout.css
+  - assets/stylesheets/components.css
+  - assets/stylesheets/home.css
+  - assets/stylesheets/rup.css
 
 extra_javascript:
   - assets/javascripts/navigation.js
@@ -91,10 +171,29 @@ extra:
   # cannot use it to reach the site root. This alias of the source site_url
   # stays untouched by the version plugin.
   documentation_root: *documentation_root
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/hector-ae21/rup-flow-docs
-      name: rup-flow documentation on GitHub
+  author:
+    name: Hector Arrechea
+    url: https://github.com/hector-ae21
+    avatar: assets/brand/author.jpg
+  funding:
+    url: https://ko-fi.com/hectorae21
+  product:
+    source: https://github.com/hector-ae21/rup-flow-docs
+    security: https://github.com/hector-ae21/rup-flow-docs/security/advisories/new
+    start:
+      - { text: get_started, url: getting-started/ }
+      - { text: first_document, url: getting-started/first-documentation/ }
+    reference:
+      - { text: command_line, url: reference/cli/ }
+      - { text: configuration, url: configuration/ }
+      - { text: folder_structure, url: reference/folder-structure/ }
+      - { text: architecture, url: architecture/ }
+    releases:
+      - { text: releases, url: releases/ }
+      - { text: changelog, url: releases/changelog/ }
+      - { text: versioning, url: releases/versioning/ }
+    project:
+      - { text: get_pro, url: pro/get-pro/ }
   version:
     provider: mike
     default: latest
