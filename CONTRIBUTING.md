@@ -25,14 +25,17 @@ procedure easier to follow, a statement more precise or a page easier to find.
 npm run verify
 ```
 
-It runs the Markdown lint, the spelling check, the release tests, the PlantUML
-check, a strict MkDocs build, the HTML, link and privacy validation, and the
-accessibility check. CI runs the same command on every pull request.
+It runs the Markdown lint, the spelling check, the tests, the PlantUML, version,
+workflow and secret checks, a strict MkDocs build, the layout, HTML, link and
+privacy validation, and the accessibility check. CI runs the same command on
+every pull request.
+
+Change the English page and its Spanish page together.
 
 ## Versions
 
 `rupFlow.version` in `package.json` is the documented free version; its
-`MAJOR.MINOR` must match the release line declared in `docs/releases/index.md`.
+`MAJOR.MINOR` must match the release line declared in `docs/en/releases/index.md`.
 Documentation publications are tagged automatically after merge.
 
 ## Style

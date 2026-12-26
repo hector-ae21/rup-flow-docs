@@ -15,11 +15,11 @@ immutable `vMAJOR.MINOR.PATCH` tag and a GitHub release.
 
 | Path | Content |
 | --- | --- |
-| `docs/` | The pages: getting started, guides, reference, diagrams, architecture, Pro, releases |
+| `docs/en/`, `docs/es/` | The pages in English and Spanish: getting started, guides, reference, diagrams, architecture, Pro, releases |
 | `mkdocs.yml` | Site structure and theme |
 | `overrides/`, `docs/assets/` | Templates, styles, brand and images |
 | `scripts/` | Build, release resolution, deployment and quality validation |
-| `test/` | Tests of the release and deployment logic |
+| `test/` | Tests of the release logic, the validators and the translation |
 
 ## Work on the documentation
 
@@ -33,9 +33,17 @@ npm run verify
 ```
 
 On Windows the interpreter is `.venv\Scripts\python.exe`. `npm run verify` runs
-the Markdown and spelling checks, the release tests, a strict MkDocs build, HTML
-and link validation, the privacy scan and the accessibility checks. Serve the
-site with `.venv/bin/mkdocs serve`.
+the Markdown and spelling checks, the tests, the diagram, version, workflow and
+secret checks, a strict MkDocs build, and the layout, HTML, link, privacy and
+accessibility checks of the built site. Serve the site with `npm run serve`.
+
+## Languages
+
+English is published at the root of each version and Spanish under `es/`. A page
+without a translation shows the English text. Every page in `docs/en/` has a page
+with the same path in `docs/es/`, with the same code blocks; a test checks it.
+The navigation titles are translated in `mkdocs.yml` and the texts of the
+templates in `overrides/partials/strings.html`.
 
 ## Rules
 
@@ -51,8 +59,9 @@ site with `.venv/bin/mkdocs serve`.
 ## Versions
 
 `package.json` declares the documented free version in `rupFlow.version`. The
-documentation line is its `MAJOR.MINOR`, and the `docs/releases/index.md` front
-matter must agree. The publish workflow runs on pushes to `v0.x`, creates the
+documentation line is its `MAJOR.MINOR`, and the `docs/en/releases/index.md` front
+matter must agree. `rupFlow.proVersion` is the current Pro release, which the
+version check compares with the pages. The publish workflow runs on pushes to `v0.x`, creates the
 immutable tag, deploys with Mike to `gh-pages` and verifies the published pages.
 
 ## Security

@@ -1,21 +1,17 @@
-import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-process.env.NO_MKDOCS_2_WARNING = 'true';
-const windowsMkDocs = resolve(root, '.venv/Scripts/mkdocs.exe');
-const unixMkDocs = resolve(root, '.venv/bin/mkdocs');
-const mkdocs = process.env.MKDOCS ??
-  (existsSync(windowsMkDocs) ? windowsMkDocs : existsSync(unixMkDocs) ? unixMkDocs : 'mkdocs');
-
 runNpm('lint:markdown');
 runNpm('lint:spelling');
 runNpm('test:release');
 runNpm('validate:diagrams');
+runNpm('validate:pins');
+runNpm('validate:workflows');
 runNpm('validate:secrets');
-run(mkdocs, ['build', '--strict']);
+runNpm('build');
+runNpm('validate:ux');
 runNpm('validate:html');
 runNpm('validate:links');
 runNpm('validate:privacy');

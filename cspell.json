@@ -1,19 +1,91 @@
 {
   "version": "0.2",
   "language": "en,en-GB",
+  "import": [
+    "@cspell/dict-es-es/cspell-ext.json"
+  ],
+  "overrides": [
+    {
+      "filename": [
+        "docs/es/**",
+        "mkdocs.yml",
+        "overrides/partials/strings.html",
+        "cspell.json"
+      ],
+      "language": "es,en,en-GB",
+      "words": [
+        "Arráncalo",
+        "Autogeneración",
+        "bloqueantes",
+        "claude",
+        "comprobador",
+        "constrúyelo",
+        "Descomprímelo",
+        "django",
+        "entregable",
+        "exhaustividad",
+        "formateador",
+        "gemini",
+        "github",
+        "idempotencia",
+        "indícale",
+        "Instálalo",
+        "Limítalo",
+        "majorminor",
+        "manejador",
+        "Mantenibilidad",
+        "ofrécela",
+        "plantuml",
+        "postcondiciones",
+        "preajuste",
+        "Preajuste",
+        "rasterizada",
+        "recalificación",
+        "Recuérdale",
+        "redibujarlo",
+        "reescritura",
+        "rendericen",
+        "renderiza",
+        "Renderiza",
+        "renderizadas",
+        "renderizado",
+        "Renderizado",
+        "renderizador",
+        "renderizados",
+        "renderízalos",
+        "renderizar",
+        "Renderizar",
+        "renderizarlos",
+        "renumera",
+        "renumeres",
+        "Revísala",
+        "saas",
+        "semánticamente",
+        "subagente",
+        "Subagente",
+        "subagentes",
+        "Subagentes",
+        "Subcarpeta",
+        "sublicenciar",
+        "submodelo",
+        "tipada"
+      ]
+    }
+  ],
   "useGitignore": true,
   "files": [
-    "**/*.{md,yml,yaml,json,toml,mjs,css,puml,iuml}"
+    "**/*.{md,yml,yaml,json,toml,mjs,js,css,html,puml,iuml}"
   ],
   "ignorePaths": [
     ".cache/**",
     ".venv/**",
     "docs/assets/vendor/**",
-    "docs/reference/github-api-surface.json",
     "node_modules/**",
     "package-lock.json",
     "requirements.lock",
-    "site/**"
+    "site/**",
+    "overrides/partials/nav-item.html",
+    "overrides/partials/search.html"
   ],
   "words": [
     "scrollwrap",
@@ -124,6 +196,14 @@
     "dunning",
     "payslips",
     "Temurin",
-    "composer"
+    "composer",
+    "headerlink",
+    "Grotesk",
+    "wordmark",
+    "iconbtn",
+    "pageerror",
+    "requestfailed",
+    "extrahead",
+    "katex"
   ]
 }

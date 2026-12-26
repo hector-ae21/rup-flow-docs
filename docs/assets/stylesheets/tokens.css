@@ -1,0 +1,50 @@
+/* Colours of the product, in both schemes. The other style sheets only use these names. */
+
+:root,
+[data-md-color-scheme="default"] {
+  --site-bg: #f7faff;
+  --site-surface: #ffffff;
+  --site-surface-2: #edf3fb;
+  --site-line: #d5e2f2;
+  --site-ink: #122740;
+  --site-muted: #43587a;
+  --site-accent: #1f5aa6;
+  --site-accent-ink: #ffffff;
+  --site-accent-soft: #e3eefb;
+  --site-highlight: #0a6a94;
+  --site-warm: #4f8fd6;
+  --site-gradient: linear-gradient(90deg, #1e3a5f, #2f6bb3, #4f8fd6);
+  --site-glow:
+    radial-gradient(60% 70% at 75% 20%, rgb(79 143 214 / 18%), transparent 70%),
+    radial-gradient(50% 60% at 8% 0%, rgb(30 58 95 / 12%), transparent 70%),
+    radial-gradient(40% 50% at 95% 80%, rgb(142 197 255 / 22%), transparent 70%);
+  --site-dot: #c9d9ef;
+  --site-code: #f4f8fd;
+  --site-diagram: #ffffff;
+  --site-diagram-line: #d5e2f2;
+  --site-code-comment: #52617a;
+  --site-shadow: 0 1px 2px rgb(18 39 64 / 6%), 0 8px 24px rgb(18 39 64 / 8%);
+}
+
+[data-md-color-scheme="slate"] {
+  --site-bg: #0b1626;
+  --site-surface: #101e33;
+  --site-surface-2: #172a46;
+  --site-line: #2a466e;
+  --site-ink: #eef6ff;
+  --site-muted: #b4c6e0;
+  --site-accent: #8ec5ff;
+  --site-accent-ink: #0b1626;
+  --site-accent-soft: #1a3358;
+  --site-highlight: #7ddcf5;
+  --site-glow:
+    radial-gradient(60% 70% at 75% 20%, rgb(79 143 214 / 22%), transparent 70%),
+    radial-gradient(50% 60% at 8% 0%, rgb(53 96 154 / 30%), transparent 70%),
+    radial-gradient(40% 50% at 95% 80%, rgb(142 197 255 / 10%), transparent 70%);
+  --site-dot: #1f3555;
+  --site-code: #0f1d31;
+  --site-diagram: #101e33;
+  --site-diagram-line: #2a466e;
+  --site-code-comment: #b9c9e0;
+  --site-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 28px rgb(0 0 0 / 40%);
+}

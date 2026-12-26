@@ -1,68 +1,44 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, extname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFile, readdir } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const site = resolve(root, 'site');
-const violations = [];
+const resourceRelations = ['apple-touch-icon', 'icon', 'manifest', 'modulepreload', 'preload', 'stylesheet'];
 
-for (const file of walk(site)) {
-  const extension = extname(file);
-  if (extension !== '.html' && extension !== '.css') continue;
+/**
+ * Lists the resources a generated file makes a browser load from another origin.
+ *
+ * @param {string} file File name; only `.html` and `.css` are inspected.
+ * @param {string} content
+ * @returns {string[]}
+ */
+export function findExternalResources(file, content) {
+  const patterns = file.endsWith('.html')
+    ? [/<(?:script|img|source|iframe)\b[^>]*\b(?:src|srcset)=["'](https?:\/\/[^"']+)["']/giu]
+    : file.endsWith('.css')
+      ? [/url\(\s*["']?(https?:\/\/[^)'"\s]+)/giu, /@import\s+["'](https?:\/\/[^"']+)/giu]
+      : [];
+  const found = patterns.flatMap((pattern) => [...content.matchAll(pattern)].map((match) => match[1]));
+  if (!file.endsWith('.html')) return found;
 
-  const content = readFileSync(file, 'utf8');
-  const patterns = extension === '.html'
-    ? [
-        /<(?:script|img|source|iframe)\b[^>]*\b(?:src|srcset)=["']([^"']+)["']/gi,
-      ]
-    : [/url\(\s*["']?(https?:\/\/[^)'"\s]+)/gi, /@import\s+["'](https?:\/\/[^"']+)/gi];
-
-  for (const pattern of patterns) {
-    for (const match of content.matchAll(pattern)) {
-      if (/^https?:\/\//i.test(match[1])) {
-        violations.push(`${relative(file)} -> ${match[1]}`);
-      }
-    }
+  for (const [tag] of content.matchAll(/<link\b[^>]*>/giu)) {
+    const href = /\bhref=["'](https?:\/\/[^"']+)["']/iu.exec(tag)?.[1];
+    const relations = /\brel=["']([^"']+)["']/iu.exec(tag)?.[1].split(/\s+/u) ?? [];
+    if (href && relations.some((relation) => resourceRelations.includes(relation))) found.push(href);
   }
-
-  if (extension === '.html') validateLinkElements(content, file);
+  return found;
 }
 
-if (violations.length > 0) {
-  console.error('External runtime resources detected:');
-  for (const violation of violations) console.error(`- ${violation}`);
-  process.exit(1);
-}
-
-console.log('No external runtime resources detected in the generated site.');
-
-function walk(directory) {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = resolve(directory, entry.name);
-    return entry.isDirectory() ? walk(path) : statSync(path).isFile() ? [path] : [];
-  });
-}
-
-function relative(file) {
-  return file.slice(site.length + 1).replaceAll('\\', '/');
-}
-
-function validateLinkElements(content, file) {
-  const resourceRelations = new Set([
-    'apple-touch-icon',
-    'icon',
-    'manifest',
-    'modulepreload',
-    'preload',
-    'stylesheet',
-  ]);
-
-  for (const match of content.matchAll(/<link\b[^>]*>/gi)) {
-    const tag = match[0];
-    const href = tag.match(/\bhref=["']([^"']+)["']/i)?.[1];
-    const relations = tag.match(/\brel=["']([^"']+)["']/i)?.[1].split(/\s+/) ?? [];
-    if (href && /^https?:\/\//i.test(href) && relations.some((relation) => resourceRelations.has(relation))) {
-      violations.push(`${relative(file)} -> ${href}`);
-    }
+async function main() {
+  const site = resolve(root, 'site');
+  const violations = [];
+  for (const path of await readdir(site, { recursive: true })) {
+    if (!/\.(?:html|css)$/u.test(path)) continue;
+    const content = await readFile(resolve(site, path), 'utf8');
+    violations.push(...findExternalResources(path, content).map((url) => `${path} -> ${url}`));
   }
+  if (violations.length) throw new Error(`External runtime resources:\n${violations.join('\n')}`);
+  console.log('No external runtime resources detected in the generated site.');
 }
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main();

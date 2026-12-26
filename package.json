@@ -9,27 +9,34 @@
   },
   "scripts": {
     "lint:markdown": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.venv\" \"#site\"",
-    "lint:spelling": "cspell --no-progress --show-suggestions \"**/*.{md,yml,yaml,json,toml,mjs,css,puml,iuml}\"",
+    "lint:spelling": "cspell --no-progress --show-suggestions \"**/*.{md,yml,yaml,json,toml,mjs,js,css,html,puml,iuml}\"",
     "render:diagrams": "node scripts/render-diagrams.mjs",
     "validate:diagrams": "node scripts/render-diagrams.mjs --check",
     "validate:secrets": "node scripts/scan-secrets.mjs",
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/mkdocs.mjs build --strict",
     "validate:html": "html-validate \"site/**/*.html\"",
     "validate:links": "node scripts/validate-links.mjs",
     "validate:privacy": "node scripts/validate-privacy.mjs",
     "validate:a11y": "node scripts/validate-a11y.mjs",
     "test:release": "node --test test/*.test.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "serve": "node scripts/mkdocs.mjs serve",
+    "validate:pins": "node scripts/validate-pins.mjs",
+    "validate:workflows": "node scripts/validate-workflows.mjs",
+    "validate:ux": "node scripts/validate-ux.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@cspell/dict-es-es": "3.0.10",
     "cspell": "10.5.2",
     "html-validate": "11.22.1",
     "http-server": "14.1.1",
     "markdownlint-cli2": "0.24.2",
-    "playwright": "1.65.1"
+    "playwright": "1.65.1",
+    "yaml": "2.9.1"
   },
   "rupFlow": {
-    "version": "1.0.1"
+    "version": "1.0.1",
+    "proVersion": "1.2.0"
   }
 }
