@@ -3,10 +3,10 @@
     "version": "1.0",
     "title": "1.0",
     "aliases": [
-      "stable",
-      "1.0.0",
       "1.0.1",
-      "latest"
+      "latest",
+      "1.0.0",
+      "stable"
     ]
   }
 ]
